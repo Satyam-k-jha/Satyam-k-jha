@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="330" viewBox="0 0 1120 330" role="img" aria-labelledby="title desc">
+<title id="title">System Observatory — Backend Architecture</title>
+<desc id="desc">A reference model showing API edge, application orchestration, domain invariants, persistence and asynchronous messaging.</desc>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#071426"/><stop offset="1" stop-color="#102A50"/></linearGradient>
+  <linearGradient id="edge" x1="0" x2="1"><stop stop-color="#22D3EE"/><stop offset="1" stop-color="#818CF8"/></linearGradient>
+  <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" stroke="#B7D8FF" stroke-opacity=".045" fill="none"/></pattern>
+</defs>
+<rect x="1" y="1" width="1118" height="328" rx="20" fill="url(#bg)" stroke="#29496C"/>
+<rect width="1120" height="330" rx="20" fill="url(#grid)"/>
+<text x="28" y="34" fill="#7DD3FC" font-family="Segoe UI,Arial" font-size="11" font-weight="700" letter-spacing="2">SYSTEM OBSERVATORY / REFERENCE ARCHITECTURE</text>
+<text x="28" y="58" fill="#DCEBFA" font-family="Segoe UI,Arial" font-size="12">How I think about the flow of a reliable backend request</text>
+<g font-family="Segoe UI,Arial" text-anchor="middle">
+  <rect x="25" y="103" width="150" height="93" rx="13" fill="#102F50" stroke="#38BDF8"/>
+  <text x="100" y="135" fill="#FFFFFF" font-size="14" font-weight="700">EDGE</text>
+  <text x="100" y="157" fill="#A9CBE9" font-size="10">HTTP · JWT</text>
+  <text x="100" y="174" fill="#A9CBE9" font-size="10">Rate limits</text>
+  <rect x="210" y="103" width="170" height="93" rx="13" fill="#102F50" stroke="#38BDF8"/>
+  <text x="295" y="135" fill="#FFFFFF" font-size="14" font-weight="700">APPLICATION</text>
+  <text x="295" y="157" fill="#A9CBE9" font-size="10">Use cases · CQRS</text>
+  <text x="295" y="174" fill="#A9CBE9" font-size="10">Validation · Policies</text>
+  <rect x="415" y="103" width="170" height="93" rx="13" fill="#102F50" stroke="#38BDF8"/>
+  <text x="500" y="135" fill="#FFFFFF" font-size="14" font-weight="700">DOMAIN</text>
+  <text x="500" y="157" fill="#A9CBE9" font-size="10">Business invariants</text>
+  <text x="500" y="174" fill="#A9CBE9" font-size="10">State transitions</text>
+  <rect x="620" y="103" width="190" height="93" rx="13" fill="#102F50" stroke="#38BDF8"/>
+  <text x="715" y="135" fill="#FFFFFF" font-size="14" font-weight="700">PERSISTENCE</text>
+  <text x="715" y="157" fill="#A9CBE9" font-size="10">PostgreSQL · Redis</text>
+  <text x="715" y="174" fill="#A9CBE9" font-size="10">Transactions · Indexes</text>
+  <rect x="855" y="103" width="235" height="93" rx="13" fill="#1A294D" stroke="#A78BFA"/>
+  <text x="972" y="135" fill="#FFFFFF" font-size="14" font-weight="700">ASYNC SYSTEMS</text>
+  <text x="972" y="157" fill="#C4B5FD" font-size="10">RabbitMQ · Azure Service Bus</text>
+  <text x="972" y="174" fill="#C4B5FD" font-size="10">Retries · Idempotency</text>
+  <g fill="none" stroke="url(#edge)" stroke-width="2"><path d="M175 149H210M380 149H415M585 149H620M810 149H855"/></g>
+  <g fill="#67E8F9">
+    <circle cx="190" cy="149" r="3"><animate attributeName="opacity" values=".2;1;.2" dur="2s" repeatCount="indefinite"/></circle>
+    <circle cx="395" cy="149" r="3"><animate attributeName="opacity" values="1;.2;1" dur="2.6s" repeatCount="indefinite"/></circle>
+    <circle cx="600" cy="149" r="3"><animate attributeName="opacity" values=".2;1;.2" dur="2.2s" repeatCount="indefinite"/></circle>
+    <circle cx="832" cy="149" r="3"><animate attributeName="opacity" values="1;.2;1" dur="3s" repeatCount="indefinite"/></circle>
+  </g>
+  <path d="M500 196V224H1000V196" fill="none" stroke="#A78BFA" stroke-width="1.5" stroke-dasharray="5 5"/>
+  <rect x="30" y="242" width="250" height="48" rx="10" fill="#0C223A" stroke="#365779"/>
+  <text x="155" y="262" fill="#DDEBFA" font-size="11" font-weight="700">OBSERVABILITY</text>
+  <text x="155" y="278" fill="#9CCBFA" font-size="10">Logs · Traces · Correlation IDs</text>
+  <rect x="300" y="242" width="250" height="48" rx="10" fill="#0C223A" stroke="#365779"/>
+  <text x="425" y="262" fill="#DDEBFA" font-size="11" font-weight="700">RELIABILITY</text>
+  <text x="425" y="278" fill="#9CCBFA" font-size="10">Timeouts · Retries · Deduplication</text>
+  <rect x="570" y="242" width="250" height="48" rx="10" fill="#0C223A" stroke="#365779"/>
+  <text x="695" y="262" fill="#DDEBFA" font-size="11" font-weight="700">SECURITY</text>
+  <text x="695" y="278" fill="#9CCBFA" font-size="10">Identity · Authorization · Secrets</text>
+  <rect x="840" y="242" width="250" height="48" rx="10" fill="#0C223A" stroke="#365779"/>
+  <text x="965" y="262" fill="#DDEBFA" font-size="11" font-weight="700">DELIVERY</text>
+  <text x="965" y="278" fill="#9CCBFA" font-size="10">Tests · Containers · CI/CD</text>
+</g>
+</svg>
