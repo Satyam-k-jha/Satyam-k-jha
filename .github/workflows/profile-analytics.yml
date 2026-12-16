@@ -23,7 +23,7 @@ jobs:
           node-version: 20
       - name: Generate profile analytics SVG
         env:
-          GITHUB_TOKEN: \${{ github.token }}
+          GITHUB_TOKEN: ${{ github.token }}
         run: node .github/scripts/generate-profile-analytics.mjs
       - name: Commit generated analytics
         uses: EndBug/add-and-commit@v9
