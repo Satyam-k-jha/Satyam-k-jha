@@ -1,0 +1,32 @@
+name: Refresh GitHub Profile Analytics
+
+on:
+  schedule:
+    - cron: "20 1 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/profile-analytics.yml"
+      - ".github/scripts/generate-profile-analytics.mjs"
+
+permissions:
+  contents: write
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Generate profile analytics SVG
+        env:
+          GITHUB_TOKEN: \${{ github.token }}
+        run: node .github/scripts/generate-profile-analytics.mjs
+      - name: Commit generated analytics
+        uses: EndBug/add-and-commit@v9
+        with:
+          add: "assets/github-analytics.svg"
+          message: "chore: refresh public GitHub analytics"

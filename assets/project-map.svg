@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="270" viewBox="0 0 1100 270" role="img" aria-labelledby="t d">
+<title id="t">Engineering domains and project architecture map</title><desc id="d">A visual map of the ShopSphere e-commerce domain and its backend components.</desc>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#081629"/><stop offset="1" stop-color="#162D4C"/></linearGradient><linearGradient id="b" x1="0" x2="1"><stop stop-color="#22D3EE"/><stop offset="1" stop-color="#6366F1"/></linearGradient></defs>
+<rect x="1" y="1" width="1098" height="268" rx="20" fill="url(#bg)" stroke="#29496C"/>
+<text x="28" y="34" fill="#7DD3FC" font-family="Segoe UI,Arial" font-size="11" font-weight="700" letter-spacing="2">SHOPSPHERE / MODULAR E-COMMERCE BACKEND</text>
+<text x="28" y="58" fill="#DCEBFA" font-family="Segoe UI,Arial" font-size="12">Domain boundaries · Payment lifecycle · Asynchronous processing</text>
+<g font-family="Segoe UI,Arial,sans-serif" text-anchor="middle">
+<rect x="30" y="90" width="150" height="65" rx="12" fill="#102A49" stroke="#38BDF8"/><text x="105" y="117" fill="#FFFFFF" font-size="15" font-weight="700">AUTH</text><text x="105" y="137" fill="#9CCBFA" font-size="10">JWT · RBAC</text>
+<rect x="205" y="90" width="150" height="65" rx="12" fill="#102A49" stroke="#38BDF8"/><text x="280" y="117" fill="#FFFFFF" font-size="15" font-weight="700">CATALOG</text><text x="280" y="137" fill="#9CCBFA" font-size="10">Products · Queries</text>
+<rect x="380" y="90" width="150" height="65" rx="12" fill="#102A49" stroke="#38BDF8"/><text x="455" y="117" fill="#FFFFFF" font-size="15" font-weight="700">INVENTORY</text><text x="455" y="137" fill="#9CCBFA" font-size="10">Availability · Stock</text>
+<rect x="555" y="90" width="150" height="65" rx="12" fill="#102A49" stroke="#38BDF8"/><text x="630" y="117" fill="#FFFFFF" font-size="15" font-weight="700">ORDERS</text><text x="630" y="137" fill="#9CCBFA" font-size="10">Order lifecycle</text>
+<rect x="730" y="90" width="150" height="65" rx="12" fill="#102A49" stroke="#38BDF8"/><text x="805" y="117" fill="#FFFFFF" font-size="15" font-weight="700">PAYMENTS</text><text x="805" y="137" fill="#9CCBFA" font-size="10">Gateway · Webhooks</text>
+<rect x="905" y="90" width="165" height="65" rx="12" fill="#102A49" stroke="#A78BFA"/><text x="987" y="117" fill="#FFFFFF" font-size="15" font-weight="700">WORKERS</text><text x="987" y="137" fill="#C4B5FD" font-size="10">Events · Retries</text>
+<g stroke="url(#b)" stroke-width="2" fill="none"><path d="M180 122H205M355 122H380M530 122H555M705 122H730M880 122H905"/></g>
+<path d="M300 174V196H800V174" stroke="#60A5FA" stroke-width="1.5" stroke-dasharray="4 5" fill="none"/>
+<rect x="35" y="207" width="235" height="39" rx="9" fill="#0C223A" stroke="#365779"/><text x="152" y="231" fill="#DCEBFA" font-size="11" font-weight="700">POSTGRESQL · DAPPER · EF CORE</text>
+<rect x="290" y="207" width="220" height="39" rx="9" fill="#0C223A" stroke="#365779"/><text x="400" y="231" fill="#DCEBFA" font-size="11" font-weight="700">REDIS · CACHE INVALIDATION</text>
+<rect x="530" y="207" width="245" height="39" rx="9" fill="#0C223A" stroke="#365779"/><text x="652" y="231" fill="#DCEBFA" font-size="11" font-weight="700">RABBITMQ · AZURE SERVICE BUS</text>
+<rect x="795" y="207" width="275" height="39" rx="9" fill="#0C223A" stroke="#365779"/><text x="932" y="231" fill="#DCEBFA" font-size="11" font-weight="700">OTEL · CORRELATION IDs · DOCKER</text>
+</g></svg>

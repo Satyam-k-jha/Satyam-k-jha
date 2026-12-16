@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="170" viewBox="0 0 1200 170" role="img" aria-labelledby="t d">
+<title id="t">Build reliably. Think in systems. Keep learning.</title><desc id="d">A closing visual in a navy blue and electric cyan theme.</desc>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#071426"/><stop offset=".55" stop-color="#102A50"/><stop offset="1" stop-color="#123D68"/></linearGradient><linearGradient id="line" x1="0" x2="1"><stop stop-color="#22D3EE"/><stop offset=".6" stop-color="#3B82F6"/><stop offset="1" stop-color="#A78BFA"/></linearGradient></defs>
+<rect x="1" y="1" width="1198" height="168" rx="20" fill="url(#bg)" stroke="#29496C"/>
+<path d="M0 126C190 65 300 185 490 120S870 60 1200 126" stroke="url(#line)" stroke-width="2" opacity=".6" fill="none"/>
+<path d="M0 135C190 74 300 194 490 129S870 69 1200 135" stroke="#67E8F9" stroke-width="8" opacity=".12" fill="none"/>
+<text x="600" y="72" text-anchor="middle" fill="#FFFFFF" font-family="Segoe UI,Arial" font-size="28" font-weight="800" letter-spacing="1">BUILD RELIABLY. THINK IN SYSTEMS.</text>
+<text x="600" y="105" text-anchor="middle" fill="#A9D8FF" font-family="Segoe UI,Arial" font-size="16" letter-spacing="3">KEEP LEARNING · KEEP SHIPPING</text>
+</svg>
