@@ -83,22 +83,22 @@ My work spans API development, data-intensive services, payment workflows, datab
 
 </div>
 
-### 01 — ShopSphere | Distributed E-Commerce & Payment Processing
+### 01 — ShopSphere | E-Commerce Backend Architecture (In Progress)
 
-<sub>MODULAR BACKEND · PAYMENT RELIABILITY · EVENT-DRIVEN WORKFLOWS</sub>
+<sub>PERSONAL PROJECT · MODULAR BACKEND · PAYMENT RELIABILITY</sub>
 
-A modular e-commerce backend designed around independent business capabilities and reliable transaction processing.
+A personal backend engineering project being developed incrementally. The focus is on modelling clear business boundaries and designing reliable order, inventory and payment workflows. The stack below represents the project's current design direction, not a production deployment.
 
-**Stack:** C# · ASP.NET Core · PostgreSQL · Dapper · EF Core · MediatR · Redis · RabbitMQ · Azure Service Bus · Razorpay · Docker
+**Planned stack:** C# · ASP.NET Core · PostgreSQL · Dapper · EF Core · MediatR · Redis · RabbitMQ · Azure Service Bus · Razorpay · Docker
 
-- Designed modular backend capabilities for Authentication, Catalog, Inventory, Orders and Payments using Clean Architecture.
-- Applied CQRS with MediatR to separate command and query responsibilities.
-- Used Dapper for parameterized SQL queries and controlled transactions alongside Entity Framework Core.
-- Designed payment workflows around gateway signature verification, webhooks, idempotency, duplicate-event handling, failure recovery and refunds.
-- Kept order and payment lifecycles separate to model transaction outcomes explicitly.
-- Explored decoupled processing using RabbitMQ and Azure Service Bus, with gRPC and Protocol Buffers for service-to-service contracts.
-- Added Redis caching with invalidation, JWT authentication, refresh-token rotation and role-based authorization.
-- Integrated OpenTelemetry tracing, correlation IDs, centralized exception handling, Docker and GitHub Actions CI.
+- Structuring the application around Authentication, Catalog, Inventory, Orders and Payments with Clean Architecture.
+- Separating command and query responsibilities using CQRS and MediatR.
+- Exploring Dapper for parameterized SQL and controlled transactions alongside Entity Framework Core.
+- Modelling payment workflows around gateway verification, webhooks, idempotency, duplicate-event handling and failure recovery.
+- Keeping order and payment lifecycles separate so transaction state and order state are not conflated.
+- Evaluating asynchronous communication with RabbitMQ and Azure Service Bus, plus gRPC contracts for service-to-service communication.
+- Planning cache-aside behaviour, cache invalidation, JWT authentication, refresh-token rotation and role-based authorization.
+- Building towards structured observability, correlation IDs, containerized development and CI.
 
 **Engineering concepts:** Payment state management · Idempotency · Event-driven workflows · Service boundaries · Caching · Observability
 
@@ -118,8 +118,6 @@ A route optimization engine designed to compute efficient paths across a large a
 - Implemented Dijkstra's shortest-path algorithm using an adjacency-list graph representation.
 - Loaded airport and route data dynamically from CSV-style data files.
 - Structured the application with CMake and modular source/header files.
-
-**Additional platform work documented in my resume:** ASP.NET Core REST APIs, Angular visualization, PostgreSQL, in-memory caching and NetTopologySuite-based restricted-zone detection.
 
 ---
 
@@ -187,7 +185,7 @@ Qualified **GATE 2023 and GATE 2024 (CS/IT)**.
 
 <div align="center">
 
-<img src="https://skillicons.dev/icons?i=cs,cpp,python,dotnet,postgres,mysql,redis,azure,docker,git,github,linux,postman&theme=dark" alt="Technology stack"/>
+<img src="https://skillicons.dev/icons?i=cs,cpp,python,dotnet,postgres,redis,azure,docker,git,github,linux,postman&theme=dark" alt="Technology stack"/>
 
 </div>
 

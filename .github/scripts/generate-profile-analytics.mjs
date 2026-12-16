@@ -18,7 +18,7 @@ async function github(path) {
 async function getAllRepositories() {
   const all = [];
   for (let page = 1; page <= 10; page += 1) {
-    const batch = await github("/users/" + username + "/repos?per_page=100&page=" + page + "&sort=updated");
+    const batch = await github("/users/" + username + "/repos?visibility=public&type=owner&per_page=100&page=" + page + "&sort=updated");
     all.push(...batch);
     if (batch.length < 100) break;
   }

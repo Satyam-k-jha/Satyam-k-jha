@@ -10,6 +10,10 @@ on:
       - ".github/workflows/profile-analytics.yml"
       - ".github/scripts/generate-profile-analytics.mjs"
 
+concurrency:
+  group: profile-assets-refresh
+  cancel-in-progress: false
+
 permissions:
   contents: write
 
