@@ -10,7 +10,7 @@ on:
       - ".github/workflows/snake.yml"
 
 concurrency:
-  group: profile-visual-systems
+  group: profile-snake-refresh
   cancel-in-progress: false
 
 permissions:

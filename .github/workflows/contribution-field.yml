@@ -11,7 +11,7 @@ on:
       - ".github/scripts/generate-contribution-field.mjs"
 
 concurrency:
-  group: profile-visual-systems
+  group: profile-contribution-refresh
   cancel-in-progress: false
 
 permissions:
