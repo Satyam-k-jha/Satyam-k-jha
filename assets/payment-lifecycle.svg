@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="355" viewBox="0 0 1120 355" role="img" aria-labelledby="title desc">
+<title id="title">ShopSphere payment and order lifecycle design</title>
+<desc id="desc">A design sketch showing checkout, gateway payment, webhook verification, idempotent processing, separate payment and order states, and reconciliation.</desc>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#071426"/><stop offset="1" stop-color="#142B4B"/></linearGradient><linearGradient id="flow" x1="0" x2="1"><stop stop-color="#22D3EE"/><stop offset="1" stop-color="#818CF8"/></linearGradient></defs>
+<rect x="1" y="1" width="1118" height="353" rx="20" fill="url(#bg)" stroke="#29496C"/>
+<text x="28" y="34" fill="#7DD3FC" font-family="Segoe UI,Arial" font-size="11" font-weight="700" letter-spacing="2">SHOPSPHERE / PAYMENT RELIABILITY DESIGN SKETCH</text>
+<text x="28" y="59" fill="#DCEBFA" font-family="Segoe UI,Arial" font-size="12">Keep payment truth separate from order fulfilment state.</text>
+<g font-family="Segoe UI,Arial" text-anchor="middle">
+<rect x="28" y="90" width="145" height="62" rx="11" fill="#102F50" stroke="#38BDF8"/><text x="100" y="116" fill="#FFFFFF" font-size="13" font-weight="700">CHECKOUT</text><text x="100" y="135" fill="#A9CBE9" font-size="10">Create order</text>
+<rect x="208" y="90" width="155" height="62" rx="11" fill="#102F50" stroke="#38BDF8"/><text x="285" y="116" fill="#FFFFFF" font-size="13" font-weight="700">PAYMENT API</text><text x="285" y="135" fill="#A9CBE9" font-size="10">Create gateway order</text>
+<rect x="398" y="90" width="155" height="62" rx="11" fill="#102F50" stroke="#38BDF8"/><text x="475" y="116" fill="#FFFFFF" font-size="13" font-weight="700">GATEWAY</text><text x="475" y="135" fill="#A9CBE9" font-size="10">Customer authorizes</text>
+<rect x="588" y="90" width="170" height="62" rx="11" fill="#1A294D" stroke="#A78BFA"/><text x="673" y="116" fill="#FFFFFF" font-size="13" font-weight="700">WEBHOOK</text><text x="673" y="135" fill="#C4B5FD" font-size="10">Verify signature</text>
+<rect x="793" y="90" width="175" height="62" rx="11" fill="#1A294D" stroke="#A78BFA"/><text x="880" y="116" fill="#FFFFFF" font-size="13" font-weight="700">IDEMPOTENT HANDLER</text><text x="880" y="135" fill="#C4B5FD" font-size="10">Deduplicate event</text>
+<rect x="1000" y="90" width="92" height="62" rx="11" fill="#102F50" stroke="#34D399"/><text x="1046" y="116" fill="#FFFFFF" font-size="13" font-weight="700">STORE</text><text x="1046" y="135" fill="#A7F3D0" font-size="10">Commit</text>
+<path d="M173 121H208M363 121H398M553 121H588M758 121H793M968 121H1000" stroke="url(#flow)" stroke-width="2" fill="none"/>
+<path d="M475 153V182H673V153" stroke="#A78BFA" stroke-width="1.5" stroke-dasharray="4 5" fill="none"/>
+</g>
+<g font-family="Segoe UI,Arial">
+<rect x="28" y="205" width="510" height="111" rx="13" fill="#0D2944" stroke="#315477"/>
+<text x="48" y="231" fill="#67E8F9" font-size="11" font-weight="700" letter-spacing="1.3">PAYMENT STATE</text>
+<g font-size="11" font-weight="700" text-anchor="middle">
+<rect x="48" y="249" width="100" height="38" rx="8" fill="#183A5C" stroke="#38BDF8"/><text x="98" y="273" fill="#E0F2FE">INITIATED</text><path d="M148 268H168" stroke="#60A5FA" stroke-width="1.5"/>
+<rect x="168" y="249" width="100" height="38" rx="8" fill="#183A5C" stroke="#38BDF8"/><text x="218" y="273" fill="#E0F2FE">PENDING</text><path d="M268 268H287" stroke="#60A5FA" stroke-width="1.5"/>
+<rect x="287" y="249" width="105" height="38" rx="8" fill="#123E37" stroke="#34D399"/><text x="339" y="273" fill="#A7F3D0">SUCCEEDED</text>
+<rect x="405" y="249" width="105" height="38" rx="8" fill="#452A32" stroke="#FB7185"/><text x="457" y="273" fill="#FECDD3">FAILED</text><path d="M268 258C310 224 400 224 405 258" stroke="#A78BFA" stroke-width="1.2" stroke-dasharray="3 4" fill="none"/>
+</g>
+<text x="48" y="304" fill="#91A9C4" font-size="9">Refund lifecycle is tracked separately after a successful payment.</text>
+<rect x="558" y="205" width="534" height="111" rx="13" fill="#0D2944" stroke="#315477"/>
+<text x="578" y="231" fill="#A78BFA" font-size="11" font-weight="700" letter-spacing="1.3">ORDER STATE</text>
+<g font-size="10" font-weight="700" text-anchor="middle">
+<rect x="578" y="249" width="90" height="38" rx="8" fill="#183A5C" stroke="#60A5FA"/><text x="623" y="273" fill="#E0F2FE">PENDING</text><path d="M668 268H687" stroke="#60A5FA" stroke-width="1.5"/>
+<rect x="687" y="249" width="100" height="38" rx="8" fill="#123E37" stroke="#34D399"/><text x="737" y="273" fill="#A7F3D0">CONFIRMED</text><path d="M787 268H806" stroke="#60A5FA" stroke-width="1.5"/>
+<rect x="806" y="249" width="86" height="38" rx="8" fill="#183A5C" stroke="#60A5FA"/><text x="849" y="273" fill="#E0F2FE">SHIPPED</text><path d="M892 268H911" stroke="#60A5FA" stroke-width="1.5"/>
+<rect x="911" y="249" width="90" height="38" rx="8" fill="#123E37" stroke="#34D399"/><text x="956" y="273" fill="#A7F3D0">DELIVERED</text>
+<rect x="1012" y="249" width="65" height="38" rx="8" fill="#452A32" stroke="#FB7185"/><text x="1044" y="273" fill="#FECDD3" font-size="9">CANCEL</text>
+</g>
+<text x="578" y="304" fill="#91A9C4" font-size="9">Order confirmation follows verified payment success; reconciliation handles mismatches.</text>
+</g>
+<text x="560" y="340" text-anchor="middle" fill="#8EA9C6" font-family="Segoe UI,Arial" font-size="9">CONCEPT DIAGRAM · PERSONAL PROJECT IN PROGRESS · NOT A DEPLOYED SYSTEM</text>
+</svg>

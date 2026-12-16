@@ -2,15 +2,11 @@
 
 <img width="100%" src="./assets/hero.svg" alt="Satyam Kumar Jha — Backend Engineer"/>
 
-<br/>
-
 <a href="https://www.linkedin.com/in/satyam-k-j/"><img src="https://img.shields.io/badge/LINKEDIN-Connect-2563EB?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"/></a>
 <a href="mailto:skumar65321@gmail.com"><img src="https://img.shields.io/badge/EMAIL-Contact-0F4C81?style=for-the-badge&logo=gmail&logoColor=white" alt="Email"/></a>
 <a href="https://leetcode.com/u/Satyam_013/"><img src="https://img.shields.io/badge/LEETCODE-Knight-1D4ED8?style=for-the-badge&logo=leetcode&logoColor=white" alt="LeetCode"/></a>
 <a href="https://codeforces.com/profile/Satyam_1305"><img src="https://img.shields.io/badge/CODEFORCES-Specialist-1F8ACB?style=for-the-badge&logo=codeforces&logoColor=white" alt="Codeforces"/></a>
 <a href="https://www.codechef.com/users/satyam13052001"><img src="https://img.shields.io/badge/CODECHEF-4%20Star-5B4638?style=for-the-badge&logo=codechef&logoColor=white" alt="CodeChef"/></a>
-
-<br/><br/>
 
 <img src="https://komarev.com/ghpvc/?username=Satyam-k-jha&label=PROFILE%20VIEWS&color=2563EB&style=flat-square" alt="Profile views"/>
 
@@ -18,193 +14,214 @@
 
 <div align="center">
 
-**C# / .NET** &nbsp; · &nbsp; **Backend Engineering** &nbsp; · &nbsp; **Distributed Systems** &nbsp; · &nbsp; **AI Integration**
+**SOFTWARE ENGINEER** &nbsp; / &nbsp; **C# + .NET** &nbsp; / &nbsp; **BACKEND SYSTEMS** &nbsp; / &nbsp; **AI ENGINEERING**
 
 </div>
 
 ---
 
-## 01 / ENGINEERING PROFILE
+## THE ENGINEERING OBSERVATORY
 
-Software Engineer with **2+ years of experience** designing, developing and maintaining backend applications using C#, .NET and ASP.NET Core.
+I build backend systems and think about what happens after the happy path: duplicate events, slow queries, partial failures, state transitions, access control and the operational signals that help explain them.
 
-My work spans API development, data-intensive services, payment workflows, database performance, enterprise IoT applications and AI-assisted solutions. I enjoy working across the backend lifecycle — from data modelling and service boundaries to integrations, observability, debugging and deployment.
+My core work is in **C#, .NET and ASP.NET Core**, with experience across enterprise IoT, data-intensive APIs, payment workflows and AI-assisted applications.
 
-- **Primary stack:** C#, .NET, ASP.NET Core, PostgreSQL and REST APIs.
-- **Backend systems:** Payment integrations, webhooks, asynchronous processing, database optimization and authentication.
-- **Scale:** Worked on telemetry aggregation involving 100,000+ sensors across 3,000+ locations.
-- **AI engineering:** Azure AI, LLM/VLM integration, RAG, document retrieval and semantic search.
-- **Problem solving:** LeetCode Knight, Codeforces Specialist and CodeChef 4★.
-- **Practice:** 1,300+ Data Structures and Algorithms problems solved.
+<details>
+<summary><strong>How I approach engineering</strong> — expand the operating principles</summary>
 
----
-
-## 02 / ENGINEERING IMPACT
-
-<div align="center">
-
-<img width="100%" src="./assets/impact.svg" alt="Engineering impact dashboard"/>
-
-</div>
-
-| Area | Contribution |
+| Principle | What it means in practice |
 |---|---|
-| Performance | Improved response time of critical backend services by approximately **27%** through SQL/LINQ optimization, asynchronous execution and fewer database round trips. |
-| IoT data | Developed hierarchical aggregation services processing telemetry from **100,000+ sensors across 3,000+ locations**. |
-| Product usage | Supported dashboards used by approximately **3,000–4,000+ field users**. |
-| Production support | Investigated and resolved **12+ production defects and enhancements** through debugging, log analysis and root-cause investigation. |
-| Payment workflows | Worked on gateway order creation, signature verification, webhook processing, idempotency, transaction tracking, refunds and reconciliation. |
+| Correctness before cleverness | Make invariants and state transitions explicit before optimizing implementation. |
+| Data access is architecture | Query shape, indexes, round trips and transaction boundaries influence system behaviour. |
+| Failure is a normal path | Design retries, timeouts, deduplication and recovery deliberately. |
+| Observability is a feature | Correlation IDs, structured logs and traces should help reconstruct a request. |
+| Boundaries should be useful | Separate capabilities when ownership, change cadence or failure isolation justify it. |
+
+</details>
 
 ---
 
-## 03 / PROFESSIONAL EXPERIENCE
+## SIGNAL / ENGINEERING IMPACT
+
+<img width="100%" src="./assets/impact.svg" alt="Engineering impact metrics"/>
+
+| Signal | Experience |
+|---|---|
+| Performance | Approximately **27% response-time improvement** through SQL/LINQ optimization, async execution and fewer database round trips. |
+| IoT scale | Hierarchical telemetry aggregation involving **100,000+ sensors across 3,000+ locations**. |
+| Product usage | Dashboards supporting approximately **3,000–4,000+ field users**. |
+| Production | **12+ production defects and enhancements** investigated and resolved. |
+| Payments | Gateway integration, signature verification, webhooks, idempotency, transaction status, refunds and reconciliation. |
+
+---
+
+## SYSTEM MAP / HOW I THINK ABOUT BACKENDS
+
+<img width="100%" src="./assets/system-observatory.svg" alt="Reference backend architecture from API edge to application, domain, persistence and asynchronous systems"/>
+
+This is a **reference model of engineering concepts**, not a diagram of one deployed production system.
+
+<details>
+<summary><strong>Open the design notes</strong> — choices and trade-offs behind the map</summary>
+
+| Concern | Design question |
+|---|---|
+| API edge | How are identity, validation, rate limits and request contracts enforced? |
+| Application | Are use cases explicit? Are reads and writes separated only when that helps? |
+| Domain | Which invariants must always hold? Which state transitions are legal? |
+| Persistence | What belongs in one transaction? Which query shape and index support the access pattern? |
+| Async processing | Can an event arrive twice? What happens when a consumer fails after a side effect? |
+| Observability | Can one trace connect the API request, database work and downstream message? |
+
+</details>
+
+---
+
+## FIELD NOTES / SELECTED WORK
+
+### 01 — ShopSphere
+**E-commerce backend architecture · Personal project · In progress**
+
+A backend engineering project focused on explicit domain boundaries and reliable order, inventory and payment workflows.
+
+<img width="100%" src="./assets/payment-lifecycle.svg" alt="ShopSphere payment and order lifecycle design sketch"/>
+
+**Planned stack:** C# · ASP.NET Core · PostgreSQL · EF Core · Dapper · MediatR · Redis · RabbitMQ · Docker
+
+- Structuring Authentication, Catalog, Inventory, Orders and Payments with Clean Architecture.
+- Separating command and query responsibilities with CQRS and MediatR.
+- Modelling order and payment lifecycles independently.
+- Designing around webhook verification, idempotency, duplicate delivery and failure recovery.
+- Exploring asynchronous processing, caching, refresh-token rotation and observability.
+
+<details>
+<summary><strong>Engineering decision log</strong> — four decisions I am designing around</summary>
+
+<img width="100%" src="./assets/decision-records.svg" alt="Engineering decision records about state, delivery, data and operations"/>
+
+**Why separate Order and Payment?** A payment can fail, succeed, be refunded or require reconciliation without those states being identical to shipping or fulfilment. Keeping the lifecycles distinct avoids one overloaded status field.
+
+**Why make webhook handling idempotent?** Providers may retry delivery. A stable event identifier, signature verification and a safe-to-repeat handler reduce duplicate side effects.
+
+**Why use both EF Core and Dapper?** Start with maintainable defaults. Use explicit SQL for measured hot paths or query shapes that benefit from finer control—not simply because a micro-ORM is fashionable.
+
+**Why invest in observability early?** Correlation IDs, structured logs and traces make a multi-step request easier to reason about when something fails.
+
+</details>
+
+### 02 — Flight Route Optimization
+**Graph algorithms · Shortest path · Public repository**
+
+[**Explore source code →**](https://github.com/Satyam-k-jha/flight-Route-Optimization)
+
+**Stack:** C++ · Dijkstra's Algorithm · Graphs · CMake
+
+- Models an airport network containing **7,000+ airports and 60,000+ routes**.
+- Uses an adjacency-list graph and Dijkstra's shortest-path algorithm.
+- Loads airport and route data from CSV-style files.
+- Uses CMake and modular source/header files.
+
+### 03 — Mess Management System
+**REST API · Relational data modelling · Public repository**
+
+[**Explore source code →**](https://github.com/Satyam-k-jha/Dotnet_API_02_Mess_Management_system)
+
+**Stack:** ASP.NET Core 8 · C# · EF Core · SQL Server · AutoMapper · Swagger
+
+- REST endpoints for students, attendance, food and menu management.
+- DTOs, Code-First migrations, Repository Pattern and dependency injection.
+- Relational entity modelling and Swagger/OpenAPI documentation.
+
+### 04 — NZWalks API
+**Identity · Middleware · Application pipeline · Public repository**
+
+[**Explore source code →**](https://github.com/Satyam-k-jha/NZWalks.API)
+
+**Stack:** ASP.NET Core 8 · C# · EF Core · SQL Server · JWT · Identity · Serilog
+
+- JWT authentication and ASP.NET Core Identity user/role management.
+- Repository abstractions and EF Core database contexts.
+- Custom exception middleware and model-validation filters.
+- Structured logging and Swagger/OpenAPI documentation.
+
+---
+
+## EXPERIENCE / PROFESSIONAL ENGINEERING
 
 ### Software Engineer — LTIMindtree
 **February 2025 – Present · Bengaluru, India**
 
-- Designed, developed and maintained backend services using **C#, ASP.NET Core and PostgreSQL** for business-critical workflows.
-- Built REST APIs and service-layer components with validation, exception handling and maintainable application structure.
-- Integrated Razorpay payment gateway workflows covering order creation, server-side signature verification, payment status updates and failure handling.
-- Implemented webhook-driven payment updates with idempotent handling of duplicate events, transaction tracking, refunds and reconciliation.
-- Improved response time of critical backend services by approximately **27%** through SQL query optimization, LINQ tuning, asynchronous execution and elimination of redundant database operations.
-- Developed hierarchical aggregation services processing telemetry from **100,000+ sensors across 3,000+ locations**.
-- Integrated Azure AI and LLM/VLM capabilities into AI-assisted workflows involving document retrieval, chunking, vector embeddings and semantic search.
-- Contributed to authentication and authorization using **Microsoft Entra ID and RBAC**.
-- Investigated and resolved **12+ production defects and enhancements** through backend debugging, log analysis and root-cause investigation.
-- Collaborated in a three-engineer team across code reviews, sprint planning, testing, deployments and release validation.
+- Developed and maintained backend services and REST APIs using **C#, ASP.NET Core and PostgreSQL**.
+- Integrated Razorpay workflows covering order creation, server-side signature verification, payment status updates and failure handling.
+- Implemented webhook-driven updates with duplicate-event handling, transaction tracking, refunds and reconciliation.
+- Improved critical service response time by approximately **27%** through SQL query optimization, LINQ tuning, async execution and removal of redundant database operations.
+- Developed hierarchical aggregation services for telemetry involving **100,000+ sensors across 3,000+ locations**.
+- Integrated Azure AI and LLM/VLM capabilities into document retrieval and semantic-search workflows.
+- Contributed to Microsoft Entra ID and role-based access control.
+- Investigated and resolved **12+ production defects and enhancements**.
 
 ---
 
-## 04 / SELECTED ENGINEERING WORK
+## LIVE SIGNAL / GITHUB TELEMETRY
+
+<img width="100%" src="./assets/github-analytics.svg" alt="Daily GitHub public repository analytics"/>
+
+<img width="100%" src="./assets/contribution-field.svg" alt="GitHub contribution activity for the last 52 weeks"/>
+
+<p align="center"><a href="https://github.com/Satyam-k-jha?tab=repositories">BROWSE REPOSITORIES →</a> &nbsp; · &nbsp; <a href="https://github.com/Satyam-k-jha?tab=overview">GITHUB OVERVIEW →</a></p>
+
+<details>
+<summary><strong>Telemetry definitions</strong></summary>
+
+- Repository count, stars, forks and followers come from GitHub's public REST API.
+- Language counts use the primary language reported for each public, non-fork, non-archived repository.
+- The activity field uses GitHub's contribution calendar through its GraphQL API.
+- These panels are generated by GitHub Actions. They are snapshots, not real-time counters.
+
+</details>
+
+---
+
+## PROBLEM SOLVING / COMPETITIVE PROGRAMMING
+
+<img width="100%" src="./assets/coding-profile.svg" alt="Competitive programming achievements"/>
 
 <div align="center">
 
-<img width="100%" src="./assets/project-map.svg" alt="Backend project architecture overview"/>
-
-</div>
-
-### 01 — ShopSphere | E-Commerce Backend Architecture (In Progress)
-
-<sub>PERSONAL PROJECT · MODULAR BACKEND · PAYMENT RELIABILITY</sub>
-
-A personal backend engineering project being developed incrementally. The focus is on modelling clear business boundaries and designing reliable order, inventory and payment workflows. The stack below represents the project's current design direction, not a production deployment.
-
-**Planned stack:** C# · ASP.NET Core · PostgreSQL · Dapper · EF Core · MediatR · Redis · RabbitMQ · Azure Service Bus · Razorpay · Docker
-
-- Structuring the application around Authentication, Catalog, Inventory, Orders and Payments with Clean Architecture.
-- Separating command and query responsibilities using CQRS and MediatR.
-- Exploring Dapper for parameterized SQL and controlled transactions alongside Entity Framework Core.
-- Modelling payment workflows around gateway verification, webhooks, idempotency, duplicate-event handling and failure recovery.
-- Keeping order and payment lifecycles separate so transaction state and order state are not conflated.
-- Evaluating asynchronous communication with RabbitMQ and Azure Service Bus, plus gRPC contracts for service-to-service communication.
-- Planning cache-aside behaviour, cache invalidation, JWT authentication, refresh-token rotation and role-based authorization.
-- Building towards structured observability, correlation IDs, containerized development and CI.
-
-**Engineering concepts:** Payment state management · Idempotency · Event-driven workflows · Service boundaries · Caching · Observability
-
----
-
-### 02 — Flight Route Optimization Platform
-
-<sub>GRAPH ALGORITHMS · SHORTEST PATH · ROUTE DATA PROCESSING</sub>
-
-A route optimization engine designed to compute efficient paths across a large airport and flight-route network.
-
-[![Source code](https://img.shields.io/badge/VIEW%20SOURCE-GitHub-181717?style=flat-square&logo=github)](https://github.com/Satyam-k-jha/flight-Route-Optimization)
-
-**Stack:** C++ · Graph Theory · Dijkstra's Algorithm · CMake
-
-- Modelled an airport network containing **7,000+ airports and 60,000+ flight routes**.
-- Implemented Dijkstra's shortest-path algorithm using an adjacency-list graph representation.
-- Loaded airport and route data dynamically from CSV-style data files.
-- Structured the application with CMake and modular source/header files.
-
----
-
-### 03 — Mess Management System
-
-<sub>REST APIs · RELATIONAL DATA MODELLING · BACKEND DEVELOPMENT</sub>
-
-A management application covering students, attendance, food items and daily menu workflows.
-
-[![Source code](https://img.shields.io/badge/VIEW%20SOURCE-GitHub-181717?style=flat-square&logo=github)](https://github.com/Satyam-k-jha/Dotnet_API_02_Mess_Management_system)
-
-**Public repository stack:** ASP.NET Core 8 · C# · Entity Framework Core · SQL Server · AutoMapper · Swagger
-
-- Designed REST endpoints for student, attendance, food and menu management.
-- Implemented CRUD operations and relational entity models.
-- Used EF Core Code-First migrations, DTOs, AutoMapper and Repository Pattern.
-- Applied dependency injection and navigation properties for relational data access.
-- Documented API endpoints and project setup using Swagger/OpenAPI.
-
----
-
-### 04 — NZWalks API
-
-<sub>ASP.NET CORE · AUTHENTICATION · MIDDLEWARE · OBSERVABILITY</sub>
-
-A .NET Web API demonstrating authentication, relational data access, reusable application components and request-pipeline customization.
-
-[![Source code](https://img.shields.io/badge/VIEW%20SOURCE-GitHub-181717?style=flat-square&logo=github)](https://github.com/Satyam-k-jha/NZWalks.API)
-
-**Stack:** ASP.NET Core 8 · C# · Entity Framework Core · SQL Server · JWT · ASP.NET Core Identity · AutoMapper · Serilog · Swagger
-
-- Implemented JWT authentication and ASP.NET Core Identity-based user and role management.
-- Configured EF Core database contexts and repository abstractions.
-- Implemented custom exception-handling middleware and model-validation filters.
-- Added structured logging with Serilog and API documentation with Swagger/OpenAPI.
-- Configured authentication, authorization and static-file handling in the request pipeline.
-
----
-
-## 05 / PROBLEM SOLVING
-
-<div align="center">
-
-<img width="100%" src="./assets/coding-profile.svg" alt="Competitive programming profile dashboard"/>
-
-</div>
-
-<div align="center">
-
-| Platform | Achievement | Maximum Rating |
+| Platform | Standing | Personal best |
 |:---:|:---:|:---:|
 | [LeetCode](https://leetcode.com/u/Satyam_013/) | Knight · Top 2.15% | **2110** |
 | [Codeforces](https://codeforces.com/profile/Satyam_1305) | Specialist | **1562** |
 | [CodeChef](https://www.codechef.com/users/satyam13052001) | 4★ | **1809** |
 
+**1,300+ DSA problems solved** · **GATE 2023 & 2024 qualified (CS/IT)**
+
 </div>
-
-**1,300+ Data Structures and Algorithms problems solved.**
-
-Qualified **GATE 2023 and GATE 2024 (CS/IT)**.
 
 ---
 
-## 06 / TECHNICAL TOOLKIT
+## TOOLCHAIN / TECHNOLOGIES
 
 <div align="center">
-
-<img src="https://skillicons.dev/icons?i=cs,cpp,python,dotnet,postgres,redis,azure,docker,git,github,linux,postman&theme=dark" alt="Technology stack"/>
-
+<img src="https://skillicons.dev/icons?i=cs,cpp,python,dotnet,postgres,redis,azure,docker,git,github,linux,postman&theme=dark" alt="Core technology icons"/>
 </div>
 
-| Domain | Technologies |
+| Layer | Tools and concepts |
 |---|---|
 | Languages | C# · C++ · Python · SQL |
-| Backend | .NET · ASP.NET Core · ASP.NET Web API · FastAPI · EF Core · Dapper · LINQ · gRPC |
-| Architecture | Clean Architecture · CQRS · MediatR · Microservices · Distributed Systems · Event-Driven Architecture · SOLID |
-| Databases | PostgreSQL · SQL Server · Redis · SQL Optimization · Indexing · Stored Procedures · Transactions |
-| Messaging & integrations | RabbitMQ · Azure Service Bus · Webhooks · Razorpay · Third-party API Integration |
+| Backend | .NET · ASP.NET Core · Web API · EF Core · Dapper · LINQ · FastAPI · gRPC |
+| Architecture | Clean Architecture · CQRS · MediatR · Microservices · Distributed Systems · SOLID |
+| Data | PostgreSQL · SQL Server · Redis · Indexing · Stored Procedures · Transactions |
+| Messaging | RabbitMQ · Azure Service Bus · Webhooks · Third-party integrations |
 | Security | JWT · Refresh Token Rotation · RBAC · Microsoft Entra ID |
-| Observability | OpenTelemetry · Distributed Tracing · Correlation IDs · Structured Logging · Serilog |
-| Cloud & delivery | Microsoft Azure · Azure DevOps · Docker · GitHub Actions · CI/CD · Linux |
-| Testing & tools | xUnit · pytest · Postman · Git |
-| AI engineering | Azure AI · LLM/VLM Integration · RAG · Semantic Search · Vector Embeddings · Document Retrieval · Chunking Strategies |
+| Observability | OpenTelemetry · Distributed Tracing · Correlation IDs · Serilog |
+| Delivery | Azure · Azure DevOps · Docker · GitHub Actions · CI/CD · Linux |
+| Testing | xUnit · pytest · Postman |
+| AI | Azure AI · LLM/VLM integration · RAG · Semantic Search · Vector Embeddings · Document Retrieval |
 
 ---
 
-## 07 / CERTIFICATIONS & EDUCATION
+## CREDENTIALS / EDUCATION
 
 <div align="center">
 
@@ -220,55 +237,27 @@ Qualified **GATE 2023 and GATE 2024 (CS/IT)**.
 
 **B.Tech — Information Technology**  
 Noida Institute of Engineering & Technology (AKTU), Greater Noida  
-2020–2024 · **CGPA: 8.63 / 10**
+2020–2024 · **CGPA 8.63 / 10**
 
 ---
 
-## 08 / GITHUB ACTIVITY
+## CURRENT VECTOR / WHAT I'M GOING DEEPER INTO
 
-<div align="center">
-
-<img width="100%" src="./assets/github-analytics.svg" alt="GitHub public repository analytics"/>
-
-<br/><br/>
-
-<a href="https://github.com/Satyam-k-jha?tab=repositories">EXPLORE ALL REPOSITORIES →</a>
-
-<br/><br/>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/github-snake-dark.svg"/>
-  <source media="(prefers-color-scheme: light)" srcset="./assets/github-snake.svg"/>
-  <img width="92%" src="./assets/github-snake.svg" alt="GitHub contribution activity"/>
-</picture>
-
-</div>
-
----
-
-## 09 / CURRENT ENGINEERING FOCUS
-
-- Distributed systems and service communication.
-- Reliable asynchronous workflows and message processing.
-- Database performance, caching and concurrency.
-- System design and architectural trade-offs.
-- Cloud-native backend applications.
-- Practical AI integration and retrieval-augmented generation.
+<code>Distributed systems</code> · <code>System design</code> · <code>Concurrency</code> · <code>Reliable messaging</code> · <code>Database performance</code> · <code>Cloud-native .NET</code> · <code>Practical AI integration</code>
 
 ---
 
 <div align="center">
 
-<img width="100%" src="./assets/footer.svg" alt="Build reliably. Think in systems. Keep learning."/>
+<img width="100%" src="./assets/footer.svg" alt="Build with intent. Design for failure. Ship with confidence."/>
 
 <br/>
 
-<a href="https://www.linkedin.com/in/satyam-k-j/"><img src="https://img.shields.io/badge/CONNECT-LINKEDIN-2563EB?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"/></a>
-<a href="mailto:skumar65321@gmail.com"><img src="https://img.shields.io/badge/GET%20IN%20TOUCH-EMAIL-0F4C81?style=for-the-badge&logo=gmail&logoColor=white" alt="Email"/></a>
-<a href="https://github.com/Satyam-k-jha"><img src="https://img.shields.io/badge/EXPLORE-GITHUB-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub"/></a>
+<a href="https://www.linkedin.com/in/satyam-k-j/"><img src="https://img.shields.io/badge/CONNECT-LINKEDIN-2563EB?style=for-the-badge&logo=linkedin&logoColor=white"/></a>
+<a href="mailto:skumar65321@gmail.com"><img src="https://img.shields.io/badge/GET%20IN%20TOUCH-EMAIL-0F4C81?style=for-the-badge&logo=gmail&logoColor=white"/></a>
 
 <br/><br/>
 
-**BUILD RELIABLY. THINK IN SYSTEMS. KEEP LEARNING.**
+**BUILD WITH INTENT. DESIGN FOR FAILURE. SHIP WITH CONFIDENCE.**
 
 </div>
